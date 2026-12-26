@@ -1,7 +1,7 @@
 import mermaid from '@mermaid-js/mermaid-max';
 
 mermaid.initialize({
-    fontFamily: "system-ui",
+    fontFamily: "system-ui, 'Material Symbols Rounded'",
     theme: "neutral",
     look: "classic",
     htmlLabels: true,

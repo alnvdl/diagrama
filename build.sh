@@ -23,13 +23,14 @@ vendor_material_symbols_font() {
     cd src/material-symbols
 
     step "Downloading and embedding the Material Symbols font..."
+
     # Download Material Symbols stylesheet. The user-agent forces the woff2
     # font to be linked.
-    curl -A "Firefox/999.0" -s "https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz@20" -o input.css
+    curl -fSs -A "Firefox/999.0" "https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz@20" -o input.css
 
     # Identify font URL, download it and convert it to base64 in a file.
     FONT_URL=$(grep -oP 'url\(\K[^)]+' input.css)
-    curl -s "$FONT_URL" -o font.woff2
+    curl -fSs "$FONT_URL" -o font.woff2
     BASE64_FONT=$(base64 -w 0 font.woff2)
     echo -n "data:font/woff2;base64," > font.woff2.b64
     base64 -w 0 font.woff2 >> font.woff2.b64
@@ -53,6 +54,9 @@ vendor_material_symbols_font() {
     mv output.css font.css
     rm -rf font.woff2 font.woff2.b64 input.css placeholder.css
 
+    step "Downloading Material Symbols codepoints..."
+    curl -fSs "https://raw.githubusercontent.com/google/material-design-icons/refs/heads/master/font/MaterialIconsRound-Regular.codepoints" -o codepoints.txt
+
     step "Material Symbols font (re)downloaded in src folder."
 }
 
@@ -67,7 +71,7 @@ build() {
         src/*.png \
         src/*.svg \
     dist
-    ./node_modules/esbuild/bin/esbuild src/main.js --bundle --minify --sourcemap --loader:.ttf=dataurl --outfile=dist/diagrama.js --allow-overwrite
+    ./node_modules/esbuild/bin/esbuild src/main.js --bundle --minify --sourcemap --loader:.ttf=dataurl --loader:.txt=text --outfile=dist/diagrama.js --allow-overwrite
 
     # If in dev mode, move all assets to the /diagrama subfolder.
     #

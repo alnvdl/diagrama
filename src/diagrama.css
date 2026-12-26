@@ -274,10 +274,8 @@ that Mermaid measures it correctly. */
 #diagram-svg-next .diagram-icon,
 #diagram-svg .diagram-icon {
     font-family: 'Material Symbols Rounded';
-    font-size: inherit;
     font-style: normal;
-    line-height: inherit;
-    vertical-align: middle;
+    vertical-align: bottom;
 }
 
 /* End of exported diagram styles. */

@@ -102,7 +102,7 @@ async function injectStylesheet(svg, hasIcons) {
     let cssText = ["#diagram-svg a { color: inherit; font-weight: initial; }"];
 
     if (hasIcons) {
-        cssText.push("#diagram-svg .diagram-icon { font-family: 'Material Symbols Rounded'; font-size: inherit; font-style: normal; line-height: 1; vertical-align: middle; }");
+        cssText.push("#diagram-svg .diagram-icon { font-family: 'Material Symbols Rounded'; font-style: normal; vertical-align: bottom; }");
         cssText.push(await fetch(iconsStylesheet).then(res => res.text()));
     }
 
