@@ -14,5 +14,5 @@ export function hasIconDirectives(content) {
 export function withIconElements(content) {
     return content.replace(
         new RegExp(iconRegex.source, 'gi'),
-        (_, value) => `<span class="material-symbols-rounded">${value}</span>`);
+        (_, value) => `<i class="diagram-icon">${value}</i>`);
 }

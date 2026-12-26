@@ -1,9 +1,10 @@
-import mermaid from "mermaid";
+import mermaid from '@mermaid-js/mermaid-max';
 
 mermaid.initialize({
     fontFamily: "system-ui",
     theme: "neutral",
     look: "classic",
+    htmlLabels: true,
     // Errors are reported by the app. Without this, Mermaid would leave its
     // own error diagram behind in the DOM when a render fails.
     suppressErrorRendering: true,
@@ -52,9 +53,9 @@ export async function renderDiagram(code, element, stagingElement, incremental) 
     // Mermaid cleans up after itself in the staging element, both on success
     // and on failure (see suppressErrorRendering). We must not touch it after
     // rendering, as Mermaid may have already started the next queued render.
-    let svg;
+    let svg, bindFunctions;
     try {
-        ({svg} = await mermaid.render(nextSvgID, code, stagingElement));
+        ({svg, bindFunctions} = await mermaid.render(nextSvgID, code, stagingElement));
     } catch (e) {
         if (!incremental) {
             element.replaceChildren();
@@ -66,10 +67,7 @@ export async function renderDiagram(code, element, stagingElement, incremental) 
     element.innerHTML = svg.replaceAll(nextSvgID, svgID);
     const svgElement = element.querySelector("#" + svgID);
     if (svgElement) {
-        // Remove Gantt "today" marker lines that can extend far off-screen.
-        if (svgElement.getAttribute("aria-roledescription") === "gantt") {
-            svgElement.querySelectorAll(".today").forEach(el => el.remove());
-        }
+        bindFunctions?.(svgElement);
         // Make SVG fill its parent without scrollbars.
         svgElement.style.width = "100%";
         svgElement.style.height = "100%";

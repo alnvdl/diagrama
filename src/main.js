@@ -12,8 +12,7 @@ config:
     wrappingWidth: 180
 ---
 flowchart TB
-    step1[Learn the<br/><a href="https://mermaid.js.org/intro/"
-          target="_blank">Mermaid syntax</a>]
+    step1[Learn the<br><a href=https://mermaid.js.org>Mermaid syntax</a>]
     step2[Click !!edit!! Edit<br/>to enter edit mode]
     step3[Modify the diagram code]
     step4[Press <kbd>Ctrl</kbd>+<kbd>Enter</kbd> to update the diagram]

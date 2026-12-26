@@ -99,10 +99,10 @@ export async function svgExport(content, scale, svgElem, fileName, clipboard, do
 // injectStylesheet inserts an ad-hoc stylesheet to better render the diagram
 // when exporting it.
 async function injectStylesheet(svg, hasIcons) {
-    let cssText = ["#diagram-svg a { color: inherit; text-decoration: underline; }"];
+    let cssText = ["#diagram-svg a { color: inherit; font-weight: initial; }"];
 
     if (hasIcons) {
-        cssText.push("#diagram-svg .material-symbols-rounded { font-size: inherit; vertical-align: text-bottom; }");
+        cssText.push("#diagram-svg .diagram-icon { font-family: 'Material Symbols Rounded'; font-size: inherit; font-style: normal; line-height: 1; vertical-align: middle; }");
         cssText.push(await fetch(iconsStylesheet).then(res => res.text()));
     }
 

@@ -271,10 +271,13 @@ that Mermaid measures it correctly. */
     font-weight: initial;
 }
 
-#diagram-svg .material-symbols-rounded,
-#diagram-svg-next .material-symbols-rounded {
+#diagram-svg-next .diagram-icon,
+#diagram-svg .diagram-icon {
+    font-family: 'Material Symbols Rounded';
     font-size: inherit;
-    vertical-align: text-bottom;
+    font-style: normal;
+    line-height: inherit;
+    vertical-align: middle;
 }
 
 /* End of exported diagram styles. */
@@ -340,7 +343,7 @@ that Mermaid measures it correctly. */
     content: ":";
 }
 
-.modal-content label + input {
+.modal-content label+input {
     margin: 0.25rem 0 1rem 0;
 }
 
@@ -463,7 +466,8 @@ that Mermaid measures it correctly. */
     width: 100%;
 }
 
-#create-error, #import-error {
+#create-error,
+#import-error {
     color: var(--dg-error-color);
     font-weight: var(--lwa-font-weight);
     font-size: var(--lwa-font-size);

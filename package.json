@@ -11,7 +11,7 @@
   "license": "ISC",
   "description": "",
   "dependencies": {
-    "mermaid": "^12.3.0",
+    "@mermaid-js/mermaid-max": "^13.0.0",
     "monaco-editor": "0.55.1"
   },
   "devDependencies": {

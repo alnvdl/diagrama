@@ -99,13 +99,13 @@ if [ "$1" == "dist" ]; then
   exit 0
 fi
 
-python3 -u -m http.server 8080 -d dist > /tmp/diagrama.log 2>&1 &
+python3 -u -m http.server 20080 -d dist > /tmp/diagrama.log 2>&1 &
 DEVSERVER_PID=$!
 trap "kill $DEVSERVER_PID" EXIT
 
 while true; do
   build dev
-  step "Development server at http://localhost:8080, logs in /tmp/diagrama.log."
+  step "Development server at http://localhost:20080, logs in /tmp/diagrama.log."
   step "[Press Enter to rebuild, or Ctrl+C to exit]"
   read -r
 done

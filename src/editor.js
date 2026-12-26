@@ -1,4 +1,4 @@
-import { editor, languages, KeyCode, KeyMod } from 'monaco-editor';
+import {editor, languages, KeyCode, KeyMod} from 'monaco-editor';
 
 export function initEditor({
     element,
@@ -125,9 +125,10 @@ function initLang() {
                 // Comments.
                 [/^\s*%%.*$/, 'comment'],
 
-                // Keywords with optional -beta or -v<number> suffix.
+                // Mermaid v13 diagram start keywords and aliases.
+                // Check node_modules/mermaid/dist/mermaid.js when updating.
                 [
-                    /\b(flowchart|sequenceDiagram|classDiagram|stateDiagram|erDiagram|journey|gantt|pie|quadrantChart|requirementDiagram|gitGraph|C4Context|mindmap|timeline|zenuml|sankey|xychart|block|packet|kanban|architecture|radar|treemap)(-beta|-v\d+)?\b/,
+                    /\b(flowchart-elk|flowchart|graph|sequenceDiagram|classDiagram|stateDiagram(-v2)?|erDiagram|journey|gantt|pie|quadrantChart|requirementDiagram|requirement|gitGraph|C4(Context|Container|Component|Dynamic|Deployment)|c4-beta|mindmap|timeline|zenuml|sankey(-beta)?|xychart(-beta)?|block(-beta)?|packet(-beta)?|kanban|architecture|agentflow(-beta)?|swimlane(-beta)?|eventmodeling|treeView(-beta)?|radar(-beta)?|ishikawa(-beta)?|treemap|railroad(-ebnf|-abnf|-peg)?(-beta)?|venn(-beta)?|wardley(-beta)?|cynefin(-beta)?|usecase(-beta)?|info|json(-beta)?|yaml(-beta)?)\b/,
                     'keyword'
                 ],
             ],
