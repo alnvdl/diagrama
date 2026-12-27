@@ -22,6 +22,8 @@ export function initEditor({
         theme: "diagrama-dark",
         automaticLayout: true,
         lineNumbersMinChars: 3,
+        quickSuggestions: "off",
+        suggestOnTriggerCharacters: false,
     });
 
     // Editor-specific keyboard shortcuts.
