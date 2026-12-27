@@ -1,4 +1,6 @@
-import {editor, languages, KeyCode, KeyMod} from 'monaco-editor';
+import * as monaco from 'monaco-editor';
+import {editor, KeyCode, KeyMod} from 'monaco-editor';
+import { registerMermaid } from '@mermaid-js/language-service-monaco';
 
 export function initEditor({
     element,
@@ -7,7 +9,7 @@ export function initEditor({
     onRenderRequested,
     onFontSizeChanged,
 }) {
-    initLang();
+    registerMermaid(monaco);
     initTheme();
 
     let monacoEditor = editor.create(element, {
@@ -112,51 +114,6 @@ export function setEditorFontSize(monacoEditor, fontSize) {
     let lineHeight = Math.floor(fontSize * lineHeightRatio);
     monacoEditor.updateOptions({fontSize, lineHeight});
 }
-
-function initLang() {
-    languages.register({id: 'mermaid'});
-
-    languages.setMonarchTokensProvider('mermaid', {
-        defaultToken: '',
-        tokenPostfix: '.mermaid',
-        tokenizer: {
-            root: [
-                // Front matter at the very start of the document.
-                [/^---\s*$/, {token: 'front-matter', next: '@frontMatter'}],
-
-                // Comments.
-                [/^\s*%%.*$/, 'comment'],
-
-                // Mermaid v13 diagram start keywords and aliases.
-                // Check node_modules/mermaid/dist/mermaid.js when updating.
-                [
-                    /\b(flowchart-elk|flowchart|graph|sequenceDiagram|classDiagram|stateDiagram(-v2)?|erDiagram|journey|gantt|pie|quadrantChart|requirementDiagram|requirement|gitGraph|C4(Context|Container|Component|Dynamic|Deployment)|c4-beta|mindmap|timeline|zenuml|sankey(-beta)?|xychart(-beta)?|block(-beta)?|packet(-beta)?|kanban|architecture|agentflow(-beta)?|swimlane(-beta)?|eventmodeling|treeView(-beta)?|radar(-beta)?|ishikawa(-beta)?|treemap|railroad(-ebnf|-abnf|-peg)?(-beta)?|venn(-beta)?|wardley(-beta)?|cynefin(-beta)?|usecase(-beta)?|info|json(-beta)?|yaml(-beta)?)\b/,
-                    'keyword'
-                ],
-            ],
-
-            // Front matter state: everything is 'front-matter' until closing ---
-            frontMatter: [
-                [/^---\s*$/, {token: 'front-matter', next: '@pop'}],
-                [/.*$/, 'front-matter'],
-            ],
-        },
-    });
-
-    languages.setLanguageConfiguration('mermaid', {
-        comments: {
-            lineComment: '%%',
-        },
-        brackets: [
-            ['{', '}'],
-            ['[', ']'],
-            ['(', ')'],
-        ],
-        folding: {
-            offSide: true
-        }
-    });
-};
 
 function initTheme() {
     editor.defineTheme("diagrama-dark", {

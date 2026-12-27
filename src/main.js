@@ -1178,6 +1178,7 @@ window.addEventListener("storage", ev => {
 initializeAppIcons(document.querySelectorAll("svg.app-icon[data-icon]"));
 
 let monacoEditor = initEditor({
+    
     element: document.getElementById("editor"),
     initialFontSize: localStorage.getItem("fontSizeOverride"),
     onContentChanged: onEditorContentChanged,
