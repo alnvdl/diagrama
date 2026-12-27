@@ -1,15 +1,33 @@
 import mermaid from '@mermaid-js/mermaid-max';
-import icons from "./material-symbols/icons.json";
+import {createHtmlLabelsLoader} from '@mermaid-js/plugin-html-labels/loader';
 
-mermaid.registerIconPacks([{name: "fa", icons}]);
+import iconPack from "./material-symbols/icons.json";
 
-mermaid.initialize({
-    fontFamily: "system-ui",
-    htmlLabels: true,
-    // Errors are reported by the app. Without this, Mermaid would leave its
-    // own error diagram behind in the DOM when a render fails.
-    suppressErrorRendering: true,
-});
+async function initializeMermaid() {
+    // Re-register the HTML labels plugin without `secure`, so diagrams can
+    // opt-in to use HTML labels. This is a trade-off for more flexibility,
+    // at the expense of a bit of security (labels are sanitized still).
+    await mermaid.registerPlugins([
+        createHtmlLabelsLoader({defaultEnabled: false}),
+    ]);
+
+    mermaid.registerIconPacks([{name: "fa", icons: iconPack}]);
+
+    mermaid.initialize({
+        // Keep customizations here at a minimum, so that the diagrams are as close
+        // to the default Mermaid style as possible. Customization belongs in each
+        // diagram's frontmatter.
+
+        fontFamily: "system-ui",
+        htmlLabels: false,
+
+        // Errors are reported by the app. Without this, Mermaid would leave its
+        // own error diagram behind in the DOM when a render fails.
+        suppressErrorRendering: true,
+    });
+}
+
+const mermaidReady = initializeMermaid();
 
 // svgID is the ID of the SVG element of the diagram being displayed.
 const svgID = "diagram-svg";
@@ -29,6 +47,7 @@ function errorMessage(e) {
 // cheaper than rendering, which makes this suitable for instant feedback.
 export async function checkDiagram(code) {
     try {
+        await mermaidReady;
         await mermaid.parse(code);
         return null;
     } catch (e) {
@@ -56,6 +75,7 @@ export async function renderDiagram(code, element, stagingElement, incremental) 
     // rendering, as Mermaid may have already started the next queued render.
     let svg, bindFunctions;
     try {
+        await mermaidReady;
         ({svg, bindFunctions} = await mermaid.render(nextSvgID, code, stagingElement));
     } catch (e) {
         if (!incremental) {
