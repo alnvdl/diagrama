@@ -13,7 +13,7 @@ jobs:
       - name: Build static files
         id: build
         run: |
-          ./build.sh dist
+          npm run dist
       - name: Upload static files as GH Pages artifacts
         id: deployment
         uses: actions/upload-pages-artifact@v3
