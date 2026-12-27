@@ -5,8 +5,6 @@ mermaid.registerIconPacks([{name: "fa", icons}]);
 
 mermaid.initialize({
     fontFamily: "system-ui",
-    theme: "neutral",
-    look: "classic",
     htmlLabels: true,
     // Errors are reported by the app. Without this, Mermaid would leave its
     // own error diagram behind in the DOM when a render fails.

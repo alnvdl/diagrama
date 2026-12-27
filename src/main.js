@@ -8,26 +8,23 @@ import './diagrama.css';
 
 const defaultContent = `---
 config:
+  theme: neutral
   flowchart:
     wrappingWidth: 180
 ---
 flowchart TB
-    step1[Learn the<br><a href=https://mermaid.js.org>Mermaid syntax</a>]
-    step2[Click !!edit!! Edit<br/>to enter edit mode]
-    step3[Modify the diagram code]
-    step4[Press <kbd>Ctrl</kbd>+<kbd>Enter</kbd> to update the diagram]
-    step5[Click !!visibility!! View<br/>to enter view mode]
-    step6[Click !!share!! Share<br/>to get a link]
-    step7[Bookmark or save the link to edit again later]
-    step8[Export the diagram as SVG or PNG]
+    step1[Learn the <br> <a href=https://mermaid.js.org>Mermaid syntax</a>]
+    step2[Switch modes: \\n !!visibility!! View ↔ !!edit!! Edit]
+    step3[Modify the diagram name and content]
+    step4[!!file_save!! Export \\n to get a PNG or SVG]
+    step5[!!share!! Share \\n to get a link]
+    step6[!!content_copy!! Copy \\n to the clipboard]
+    step7[Bookmark or save the link to edit later]
 
-    step1 --> step2
-    step2 --> step3
+    step1 --> step2 --> step3
     step3 --> step4
-    step4 --> step5
-    step5 --> step6
-    step5 --> step8
-    step6 --> step7
+    step3 --> step5--> step7
+    step3 --> step6
 `;
 const defaultScale = 2; // Good results with reasonable file sizes.
 const defaultDiagram = () => {
