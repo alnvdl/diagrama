@@ -55,7 +55,7 @@ vendor_material_symbols_font() {
     rm -rf font.woff2 font.woff2.b64 input.css placeholder.css
 
     step "Downloading Material Symbols codepoints..."
-    curl -fSs "https://raw.githubusercontent.com/google/material-design-icons/refs/heads/master/font/MaterialIconsRound-Regular.codepoints" -o codepoints.txt
+    curl -fSs "https://raw.githubusercontent.com/google/material-design-icons/refs/heads/master/variablefont/MaterialSymbolsRounded%5BFILL%2CGRAD%2Copsz%2Cwght%5D.codepoints" -o codepoints.txt
 
     step "Material Symbols font (re)downloaded in src folder."
 }
