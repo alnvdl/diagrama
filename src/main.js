@@ -10,7 +10,7 @@ const defaultContent = `---
 config:
   theme: neutral
   flowchart:
-    wrappingWidth: 180
+    wrappingWidth: 150
 ---
 flowchart TB
     step1[Learn the <br> <a href=https://mermaid.js.org>Mermaid syntax</a>]
@@ -1178,7 +1178,7 @@ window.addEventListener("storage", ev => {
 initializeAppIcons(document.querySelectorAll("svg.app-icon[data-icon]"));
 
 let monacoEditor = initEditor({
-    
+
     element: document.getElementById("editor"),
     initialFontSize: localStorage.getItem("fontSizeOverride"),
     onContentChanged: onEditorContentChanged,

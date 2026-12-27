@@ -494,6 +494,12 @@ only screen and (max-width: 1280px) {
         font-weight: bold;
     }
 
+    #header .dg-button .app-icon,
+    #header .dg-button-group .app-icon {
+        transform: scale(1.5);
+        transform-origin: center;
+    }
+
     .dg-button.fixed-width {
         width: 30px;
     }
