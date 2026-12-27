@@ -6,9 +6,9 @@ To use the hosted version, go to: https://alnvdl.github.io/diagrama/
 
 To run it in development mode, you can use the following commands:
 ```bash
-$ npm run dev   # Runs a server for local development
-$ npm run font  # Refreshes the vendored Material Symbols font
-$ npm run dist  # Builds the dist folder with all static assets
+$ npm run dev    # Runs a server for local development
+$ npm run icons  # Refreshes the vendored Material Symbols icons
+$ npm run dist   # Builds the dist folder with all static assets
 ```
 
 ## Why?

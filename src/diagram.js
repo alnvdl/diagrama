@@ -1,7 +1,10 @@
 import mermaid from '@mermaid-js/mermaid-max';
+import icons from "./material-symbols/icons.json";
+
+mermaid.registerIconPacks([{name: "fa", icons}]);
 
 mermaid.initialize({
-    fontFamily: "system-ui, 'Material Symbols Rounded'",
+    fontFamily: "system-ui",
     theme: "neutral",
     look: "classic",
     htmlLabels: true,

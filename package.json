@@ -3,9 +3,9 @@
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
-    "dev": "./build.sh dev",
-    "font": "./build.sh font",
-    "dist": "./build.sh dist"
+    "dev": "./scripts/build.sh dev",
+    "icons": "./scripts/build.sh icons",
+    "dist": "./scripts/build.sh dist"
   },
   "author": "",
   "license": "ISC",

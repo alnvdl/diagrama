@@ -8,8 +8,6 @@
     <base target="_blank">
 
     <link rel="stylesheet" href="./diagrama.css">
-    <link rel="stylesheet" href="./material-symbols/font.css">
-
     <link rel="manifest" href="manifest.json" />
 
     <link rel="icon" href="./icon16.png" sizes="16x16" type="image/png">
@@ -34,7 +32,7 @@
             <div class="modal-bar" id="help-title">
                 <div class="title">Diagrama</div>
                 <button class="dg-button close-modal" id="close-help">
-                    <span class="material-symbols-rounded">close</span>
+                    <svg class="app-icon" data-icon="close" aria-hidden="true"></svg>
                 </button>
             </div>
             <div class="modal-content">
@@ -189,7 +187,7 @@
             <div class="modal-bar" id="export-title">
                 <div class="title">Export</div>
                 <button class="dg-button close-modal" id="close-export">
-                    <span class="material-symbols-rounded">close</span>
+                    <svg class="app-icon" data-icon="close" aria-hidden="true"></svg>
                 </button>
             </div>
             <div class="modal-content">
@@ -206,15 +204,15 @@
                 </small>
                 <div class="dg-button-group full-width">
                     <button class="dg-button" id="copy-png">
-                        <span class="material-symbols-rounded">content_copy</span>
+                        <svg class="app-icon" data-icon="content_copy" aria-hidden="true"></svg>
                         <span class="label">Copy to clipboard</span>
                     </button>
                     <button class="dg-button" id="export-svg">
-                        <span class="material-symbols-rounded">code</span>
+                        <svg class="app-icon" data-icon="code" aria-hidden="true"></svg>
                         <span class="label">Export SVG</span>
                     </button>
                     <button class="dg-button" id="export-png">
-                        <span class="material-symbols-rounded">image</span>
+                        <svg class="app-icon" data-icon="image" aria-hidden="true"></svg>
                         <span class="label">Export PNG</span>
                     </button>
                 </div>
@@ -227,7 +225,7 @@
             <div class="modal-bar" id="library-title">
                 <div class="title">Library</div>
                 <button class="dg-button close-modal" id="close-library">
-                    <span class="material-symbols-rounded">close</span>
+                    <svg class="app-icon" data-icon="close" aria-hidden="true"></svg>
                 </button>
             </div>
             <div class="modal-content">
@@ -235,7 +233,7 @@
                 <hr />
                 <div class="dg-button-group full-width">
                     <button class="dg-button" id="open-create-library">
-                        <span class="material-symbols-rounded">library_add</span>
+                        <svg class="app-icon" data-icon="library_add" aria-hidden="true"></svg>
                         <span class="label">Create new diagram</span>
                     </button>
                 </div>
@@ -248,7 +246,7 @@
             <div class="modal-bar" id="import-title">
                 <div class="title">Import diagram</div>
                 <button class="dg-button close-modal" id="close-import">
-                    <span class="material-symbols-rounded">close</span>
+                    <svg class="app-icon" data-icon="close" aria-hidden="true"></svg>
                 </button>
             </div>
             <div class="modal-content">
@@ -257,7 +255,7 @@
                 <div id="import-error"></div>
                 <div class="dg-button-group full-width">
                     <button class="dg-button" id="import-confirm">
-                        <span class="material-symbols-rounded">upload</span>
+                        <svg class="app-icon" data-icon="upload" aria-hidden="true"></svg>
                         <span class="label">Import</span>
                     </button>
                 </div>
@@ -270,7 +268,7 @@
             <div class="modal-bar" id="create-title">
                 <div class="title">Create diagram</div>
                 <button class="dg-button close-modal" id="close-create">
-                    <span class="material-symbols-rounded">close</span>
+                    <svg class="app-icon" data-icon="close" aria-hidden="true"></svg>
                 </button>
             </div>
             <div class="modal-content">
@@ -279,7 +277,7 @@
                 <div id="create-error"></div>
                 <div class="dg-button-group full-width">
                     <button class="dg-button" id="create-confirm">
-                        <span class="material-symbols-rounded">library_add</span>
+                        <svg class="app-icon" data-icon="library_add" aria-hidden="true"></svg>
                         <span class="label">Create diagram</span>
                     </button>
                 </div>
@@ -292,43 +290,43 @@
             <input id="diagram-name" type="text" placeholder="Untitled diagram" />
             <div class="dg-button-group">
                 <button class="dg-button fixed-width" id="open-help">
-                    <span class="material-symbols-rounded">help</span>
+                    <svg class="app-icon" data-icon="help" aria-hidden="true"></svg>
                     <span class="label collapse">Help</span>
                 </button>
             </div>
             <div class="dg-button-group">
                 <button class="dg-button fixed-width" id="export">
-                    <span class="material-symbols-rounded">file_save</span>
+                    <svg class="app-icon" data-icon="file_save" aria-hidden="true"></svg>
                     <span class="label collapse">Export</span>
                 </button>
                 <button class="dg-button fixed-width" id="share">
-                    <span class="material-symbols-rounded">share</span>
+                    <svg class="app-icon" data-icon="share" aria-hidden="true"></svg>
                     <span class="label collapse">Share</span>
                 </button>
                 <button class="dg-button fixed-width" id="copy">
-                    <span class="material-symbols-rounded">content_copy</span>
+                    <svg class="app-icon" data-icon="content_copy" aria-hidden="true"></svg>
                     <span class="label collapse">Copy</span>
                 </button>
             </div>
             <div class="dg-button-group">
                 <button class="dg-button fixed-width" id="open-create">
-                    <span class="material-symbols-rounded">library_add</span>
+                    <svg class="app-icon" data-icon="library_add" aria-hidden="true"></svg>
                     <span class="label collapse">New</span>
                 </button>
                 <button class="dg-button fixed-width" id="open-library">
-                    <span class="material-symbols-rounded">list</span>
+                    <svg class="app-icon" data-icon="list" aria-hidden="true"></svg>
                     <span class="label collapse">Library</span>
                 </button>
                 <button class="dg-button fixed-width" id="set-mode-edit">
-                    <span class="material-symbols-rounded">edit</span>
+                    <svg class="app-icon" data-icon="edit" aria-hidden="true"></svg>
                     <span class="label collapse">Edit</span>
                 </button>
                 <button class="dg-button fixed-width" id="set-mode-view">
-                    <span class="material-symbols-rounded">visibility</span>
+                    <svg class="app-icon" data-icon="visibility" aria-hidden="true"></svg>
                     <span class="label collapse">View</span>
                 </button>
                 <button class="dg-button fixed-width" id="set-mode-import">
-                    <span class="material-symbols-rounded">upload</span>
+                    <svg class="app-icon" data-icon="upload" aria-hidden="true"></svg>
                     <span class="label collapse">Import</span>
                 </button>
             </div>

@@ -1,9 +1,8 @@
-import {hasIconDirectives, iconsStylesheet} from './icons.js';
 import {toB64} from './b64.js';
 
-export async function pngExport(content, scale, svgElem, fileName, clipboard, done) {
+export async function pngExport(scale, svgElem, fileName, clipboard, done) {
     const clone = svgElem.cloneNode(true);
-    await injectStylesheet(clone, hasIconDirectives(content));
+    injectStylesheet(clone);
     clone.removeAttribute("width");
     clone.removeAttribute("height");
     const bbox = svgElem.getBBox();
@@ -71,7 +70,7 @@ export async function pngExport(content, scale, svgElem, fileName, clipboard, do
     img.src = "data:image/svg+xml;base64," + encodeURIComponent(toB64(svgString, "base64"));
 }
 
-export async function svgExport(content, scale, svgElem, fileName, clipboard, done) {
+export async function svgExport(scale, svgElem, fileName, clipboard, done) {
     // Copying the SVG to the clipboard is not supported/mostly useless.
     if (clipboard) {
         console.error("Copying SVG to the clipboard is not supported");
@@ -80,7 +79,7 @@ export async function svgExport(content, scale, svgElem, fileName, clipboard, do
 
     // Clone SVG to avoid touching the DOM.
     const clone = svgElem.cloneNode(true);
-    await injectStylesheet(clone, hasIconDirectives(content));
+    injectStylesheet(clone);
 
     const svgData = new XMLSerializer().serializeToString(clone);
     const blob = new Blob([svgData], {type: "image/svg+xml;charset=utf-8"});
@@ -98,16 +97,9 @@ export async function svgExport(content, scale, svgElem, fileName, clipboard, do
 
 // injectStylesheet inserts an ad-hoc stylesheet to better render the diagram
 // when exporting it.
-async function injectStylesheet(svg, hasIcons) {
-    let cssText = ["#diagram-svg a { color: inherit; font-weight: initial; }"];
-
-    if (hasIcons) {
-        cssText.push("#diagram-svg .diagram-icon { font-family: 'Material Symbols Rounded'; font-style: normal; vertical-align: bottom; }");
-        cssText.push(await fetch(iconsStylesheet).then(res => res.text()));
-    }
-
+function injectStylesheet(svg) {
     const style = document.createElementNS("http://www.w3.org/2000/svg", "style");
-    style.textContent = cssText.join("\n");
+    style.textContent = "#diagram-svg a { color: inherit; font-weight: initial; }";
     svg.insertBefore(style, svg.firstChild);
 }
 

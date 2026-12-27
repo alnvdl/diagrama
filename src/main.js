@@ -1,7 +1,7 @@
 import {fromB64, toB64} from './b64.js';
 import {initEditor, setEditorFontSize} from './editor.js';
 import {checkDiagram, renderDiagram} from './diagram.js';
-import {withIconElements} from './icons.js';
+import {createIcon, initializeAppIcons, setIcon, withIconElements} from './icons.js';
 import {pngExport, svgExport} from './export.js';
 
 import './diagrama.css';
@@ -652,8 +652,8 @@ function clearCreateError() {
     const errorDiv = document.getElementById('create-error');
     errorDiv.textContent = '';
     const button = document.getElementById('create-confirm');
-    const icon = button.querySelector('.material-symbols-rounded');
-    icon.textContent = 'library_add';
+    const icon = button.querySelector(".app-icon");
+    setIcon(icon, "library_add");
     const label = button.querySelector('.label');
     label.textContent = 'Create diagram';
 }
@@ -788,9 +788,7 @@ function appendDiagramItem(container, diagramData) {
         const importButton = document.createElement('button');
         importButton.className = 'dg-button';
         importButton.title = 'Import diagram';
-        const importIcon = document.createElement('span');
-        importIcon.className = 'material-symbols-rounded';
-        importIcon.textContent = 'upload';
+        const importIcon = createIcon("upload", document.createElementNS("http://www.w3.org/2000/svg", "svg"));
         importButton.appendChild(importIcon);
         importButton.addEventListener('click', () => {
             showImport();
@@ -802,9 +800,7 @@ function appendDiagramItem(container, diagramData) {
         const deleteButton = document.createElement('button');
         deleteButton.className = 'dg-button';
         deleteButton.title = 'Delete diagram';
-        const deleteIcon = document.createElement('span');
-        deleteIcon.className = 'material-symbols-rounded';
-        deleteIcon.textContent = 'delete';
+        const deleteIcon = createIcon("delete", document.createElementNS("http://www.w3.org/2000/svg", "svg"));
         deleteButton.appendChild(deleteIcon);
         deleteButton.addEventListener('click', () => {
             if (confirm(`Are you sure you want to delete "${diagramData.name}"?`)) {
@@ -817,9 +813,7 @@ function appendDiagramItem(container, diagramData) {
         const openButton = document.createElement('button');
         openButton.className = 'dg-button';
         openButton.title = 'Open diagram';
-        const openIcon = document.createElement('span');
-        openIcon.className = 'material-symbols-rounded';
-        openIcon.textContent = 'open_in_browser';
+        const openIcon = createIcon("open_in_browser", document.createElementNS("http://www.w3.org/2000/svg", "svg"));
         openButton.appendChild(openIcon);
         openButton.addEventListener('click', () => {
             openDiagram(diagramData.name);
@@ -927,8 +921,8 @@ function clearImportError() {
     const errorDiv = document.getElementById('import-error');
     errorDiv.textContent = '';
     const button = document.getElementById('import-confirm');
-    const icon = button.querySelector('.material-symbols-rounded');
-    icon.textContent = 'upload';
+    const icon = button.querySelector(".app-icon");
+    setIcon(icon, "upload");
     const label = button.querySelector('.label');
     label.textContent = 'Import';
 }
@@ -971,8 +965,8 @@ async function doImport() {
 
         // Otherwise, show the error and change button to Overwrite.
         showImportError("A diagram with this name already exists, please confirm that you want to overwrite it.");
-        const icon = button.querySelector('.material-symbols-rounded');
-        icon.textContent = 'upload';
+        const icon = button.querySelector(".app-icon");
+        setIcon(icon, "upload");
         const label = button.querySelector('.label');
         label.textContent = 'Overwrite';
         return;
@@ -1074,16 +1068,16 @@ async function export_(formatID, clipboard) {
     ['export', 'copy'].forEach(type => {
         document.getElementById(type).disabled = true;
     });
-    const icon = opButton ? opButton.querySelector('.material-symbols-rounded') : null;
-    const originalIcon = icon ? icon.textContent : null;
+    const icon = opButton ? opButton.querySelector(".app-icon") : null;
+    const originalIcon = icon ? icon.dataset.icon : null;
     if (icon) {
-        icon.textContent = 'progress_activity';
-        icon.classList.add('icon-spinner');
+        setIcon(icon, "progress_activity");
+        icon.classList.add("icon-spinner");
     }
     let doneCallback = (err) => {
         if (icon && originalIcon) {
-            icon.textContent = originalIcon;
-            icon.classList.remove('icon-spinner');
+            setIcon(icon, originalIcon);
+            icon.classList.remove("icon-spinner");
         }
         ['export', 'copy'].forEach(type => {
             document.getElementById(type).disabled = false;
@@ -1108,7 +1102,7 @@ async function export_(formatID, clipboard) {
     // Obtain the scale directly from the element to ensure it works even in
     // import mode, where the scale is not updated by updateCurrentDiagram.
     let scale = document.getElementById('png-export-scale').value;
-    format.fn(currentDiagram().content, scale, document.querySelector('#diagram-svg'), name, clipboard, doneCallback);
+    format.fn(scale, document.querySelector('#diagram-svg'), name, clipboard, doneCallback);
 }
 
 // Share.
@@ -1183,6 +1177,8 @@ window.addEventListener("storage", ev => {
         setEditorFontSize(monacoEditor, ev.newValue);
     }
 });
+
+initializeAppIcons(document.querySelectorAll("svg.app-icon[data-icon]"));
 
 let monacoEditor = initEditor({
     element: document.getElementById("editor"),

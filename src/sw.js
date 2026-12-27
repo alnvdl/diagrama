@@ -1,4 +1,4 @@
-const CACHE_NAME = "diagrama-cache-v1";
+const CACHE_NAME = "diagrama-cache-v2";
 
 // These are the files under the produced dist folder. You shouldn't have to
 // change this unless the build process changes.
@@ -11,8 +11,7 @@ const OFFLINE_URLS = [
     "icon16.png",
     "icon48.png",
     "icon180.png",
-    "icon.svg",
-    "material-symbols/font.css"
+    "icon.svg"
 ];
 
 self.addEventListener("install", event => {

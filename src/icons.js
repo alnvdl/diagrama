@@ -1,29 +1,35 @@
 // This file handles icon directives in the text content of a diagram.
 // Icons can be included with !!icon-name!! directive.
-import codepoints from "./material-symbols/codepoints.txt";
+import icons from "./material-symbols/icons.json";
 
 const iconRegex = /!!([a-z0-9-_]+)!!/i;
-const iconCodepoints = new Map(
-    codepoints.trim().split(/\r?\n/).filter(Boolean).map(line => {
-        const [name, codepoint] = line.trim().split(/\s+/);
-        return [name.toLowerCase(), Number.parseInt(codepoint, 16)];
-    })
-);
 
-export const iconsStylesheet = "./material-symbols/font.css";
-
-// hasIconDirectives checks whether the content has any icon directives.
-export function hasIconDirectives(content) {
-    return iconRegex.test(content);
+export function setIcon(icon, name) {
+    const iconData = icons.icons[name];
+    if (!iconData) {
+        console.error(`Icon not found: ${name}`);
+        return;
+    }
+    icon.setAttribute("viewBox", `0 ${icons.top} ${icons.width} ${icons.height}`);
+    icon.innerHTML = iconData.body;
+    icon.dataset.icon = name;
 }
 
-// withIconElements replaces icon directives with corresponding span elements.
+export function createIcon(name, icon) {
+    icon.classList.add("app-icon");
+    icon.setAttribute("aria-hidden", "true");
+    setIcon(icon, name);
+    return icon;
+}
+
+export function initializeAppIcons(elements) {
+    elements.forEach(icon => setIcon(icon, icon.dataset.icon));
+}
+
+// withIconElements replaces icon directives with corresponding Mermaid icons.
 export function withIconElements(content) {
-    return content.replace(
-        new RegExp(iconRegex.source, "gi"),
-        (directive, name) => {
-            const codepoint = iconCodepoints.get(name.toLowerCase());
-            if (codepoint === undefined) return directive;
-            return `<i class="diagram-icon">${String.fromCodePoint(codepoint)}</i>`;
-        });
+    return content.replace(new RegExp(iconRegex.source, "gi"), (directive, name) => {
+        const icon = name.toLowerCase();
+        return Object.hasOwn(icons.icons, icon) ? `fa:fa-${icon}` : directive;
+    });
 }
